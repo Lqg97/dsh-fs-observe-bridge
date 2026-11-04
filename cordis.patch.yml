@@ -1,0 +1,16 @@
+# Bridge bash file reads into the fs observation ledger.
+#
+# Host-only and strictly additive: it emits `fs/observed`, which the shipped
+# `fs-observation-policy` already consumes. It never replaces a row, never
+# touches the filesystem, and a failure here can only cost the bridge.
+
+- insert:
+    - id: fs-observe-bridge
+      name: 'dsh-fs-observe-bridge'
+      inject: ['fs', 'workingDirectory']
+      config:
+        enabled: true
+        # Only bridge reads that show whole files (cat/nl), not windowed reads.
+        wholeFileOnly: false
+        # Skip files matching these glob-ish suffixes.
+        excludeSuffixes: ['.png', '.jpg', '.jpeg', '.gif', '.pdf', '.zip', '.gz', '.zst', '.bin', '.so', '.dylib', '.a', '.o']

@@ -1,0 +1,40 @@
+{
+  "name": "dsh-fs-observe-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "把 bash 里已显示的文件读操作桥接进 DSH 的文件观察账本，避免多余的 read 往返",
+  "type": "module",
+  "license": "MIT",
+  "author": "Lqg97",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lqg97/dsh-fs-observe-bridge.git"
+  },
+  "homepage": "https://github.com/Lqg97/dsh-fs-observe-bridge#readme",
+  "bugs": {
+    "url": "https://github.com/Lqg97/dsh-fs-observe-bridge/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node ./test/smoke.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
