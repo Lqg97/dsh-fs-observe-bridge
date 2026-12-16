@@ -35,6 +35,29 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.1-rc.3 <0.3.0 || >=0.3.0-rc.1 <0.4.0",
+      "dshReleases": {
+        "0.3.0-rc.1": "unknown",
+        "0.3.0-rc.2": "unknown",
+        "0.3.0-rc.3": "compatible"
+      },
+      "dshOperations": {
+        "0.3.0-rc.3": {
+          "install": "passed",
+          "start": "passed",
+          "uninstall": "passed",
+          "rollback": "passed"
+        }
+      },
+      "profiles": [
+        "web"
+      ]
     }
+  },
+  "engines": {
+    "node": ">=22.13.0",
+    "dsh": ">=0.2.1-rc.3 <0.3.0 || >=0.3.0-rc.1 <0.4.0"
   }
 }

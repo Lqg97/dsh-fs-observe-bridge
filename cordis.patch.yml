@@ -7,7 +7,6 @@
 - insert:
     - id: fs-observe-bridge
       name: 'dsh-fs-observe-bridge'
-      inject: ['fs', 'workingDirectory']
       config:
         enabled: true
         # Only bridge reads that show whole files (cat/nl), not windowed reads.
